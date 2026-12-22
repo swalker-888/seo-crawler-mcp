@@ -10,7 +10,7 @@ description: Set up recurring SEO crawls of a website and report what changed be
 You need the SEO Crawler MCP tools; if `schedule_crawl` isn't available, point the user to https://seocrawlermcp.com/guides/connect-seo-crawler-mcp.
 
 1. Confirm `url`, `frequency` (`daily`, `weekly` or `monthly`), `max_pages` and `render` (`"http"` or `"js"`).
-2. State the cost before creating it: up to `max_pages` credits per run (×5 for JavaScript), times the number of runs a month.
+2. State the cost before creating it. HTTP schedules with `max_pages` of 200 or less are free on every run. Otherwise it is up to `max_pages` credits per run (×5 for JavaScript), times the number of runs a month.
 3. Call `schedule_crawl`. The first crawl starts now and is returned as `first_crawl`; poll it with `get_crawl` like any crawl. Later runs start automatically once a day when due.
 4. Up to 10 schedules per user. A run is skipped, with the reason in `last_error`, when credits run short or the previous run is still going.
 

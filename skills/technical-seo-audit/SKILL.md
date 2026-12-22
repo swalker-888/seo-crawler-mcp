@@ -13,7 +13,7 @@ The SEO Crawler MCP tools must be available (`start_crawl`, `get_crawl`, `query_
 
 Agree the scope:
 - **Start URL**: use the exact host the user gives; www and apex count as one site.
-- **max_pages**: default 500. Each page costs 1 credit (5 if rendered with JavaScript). Credits for `max_pages` are held up front and the unused ones returned, so tell the user the most it can cost before a crawl over 1,000 pages.
+- **max_pages**: default 200. HTTP crawls with `max_pages` of 200 or less are free, with no limit on how many. Above that, each page costs 1 credit and every page of the crawl is charged, so start at 200 and only go bigger when the user agrees. JavaScript-rendered pages always cost 5 credits. Credits for `max_pages` are held up front and the unused ones returned; tell the user the most it can cost before any paid crawl.
 - **render**: `"http"` unless the site is a JavaScript app or the user asks what Google sees after rendering. Then use the javascript-seo-audit skill.
 - **respect_robots**: leave it true. Only set false when the user says they own the site.
 
